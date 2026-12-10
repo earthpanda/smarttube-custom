@@ -76,7 +76,7 @@ public final class FeaturedContentService extends Service {
         FeaturedCatalogue.Card lead = cardAt(trending, 0);
         items.put(item("featured", lead, "channel:UCpVm7bg6pXKo1Pr6k5kxG9A", R.string.featured_home, R.drawable.featured_art_discover, ""));
         items.put(item("live", cardAt(catalogue.cards("live"), 0), "section:live", R.string.featured_live, R.drawable.featured_art_live, ""));
-        items.put(item("shorts", cardAt(catalogue.cards("shorts"), 0), "section:shorts", R.string.featured_shorts, R.drawable.featured_art_shorts, ""));
+        items.put(item("shorts", cardAt(catalogue.cards("shorts"), 0), "channel:UC3DkFux8Iv-aYnTRWzwaiBA", R.string.featured_shorts, R.drawable.featured_art_shorts, ""));
 
         String trendingGroup = gridAllowed ? getString(R.string.featured_trending) : "";
         String musicGroup = gridAllowed ? getString(R.string.featured_music) : "";

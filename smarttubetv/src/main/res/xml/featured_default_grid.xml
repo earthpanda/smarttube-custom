@@ -2,7 +2,7 @@
 <grid title="@string/featured_title">
     <item id="featured" image="@drawable/featured_art_discover" showCaption="true" title="@string/featured_home" actionId="channel:UCpVm7bg6pXKo1Pr6k5kxG9A" />
     <item id="live" image="@drawable/featured_art_live" showCaption="true" title="@string/featured_live" actionId="section:live" />
-    <item id="shorts" image="@drawable/featured_art_shorts" showCaption="true" title="@string/featured_shorts" actionId="section:shorts" />
+    <item id="shorts" image="@drawable/featured_art_shorts" showCaption="true" title="@string/featured_shorts" actionId="channel:UC3DkFux8Iv-aYnTRWzwaiBA" />
     <item id="trending-1" image="@drawable/featured_art_trending" showCaption="true" imageAsBackground="true" title="@string/featured_trending_entry" group="@string/featured_trending" actionId="channel:UCX6OQ3DkcsbYNE6H8uQQuVA" />
     <item id="trending-2" image="@drawable/featured_art_gaming" showCaption="true" imageAsBackground="true" title="@string/featured_gaming" group="@string/featured_trending" actionId="section:gaming" />
     <item id="trending-3" image="@drawable/featured_art_sports" showCaption="true" imageAsBackground="true" title="@string/featured_sports" group="@string/featured_trending" actionId="section:sports" />
