@@ -122,9 +122,14 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
 
         updateSections();
 
-        // Move default focus
-        int selectedSectionIndex = findSectionIndex(mCurrentSection != null ? mCurrentSection.getId() : mBootstrapSectionId);
+        int requestedSection = mBootstrapSectionId;
         mBootstrapSectionId = -1;
+        if (requestedSection != -1 && showRequestedSection(requestedSection)) {
+            return;
+        }
+
+        // Move default focus
+        int selectedSectionIndex = findSectionIndex(mCurrentSection != null ? mCurrentSection.getId() : -1);
         getView().selectSection(selectedSectionIndex != -1 ? selectedSectionIndex : mBootSectionIndex, true);
     }
 
@@ -1115,6 +1120,10 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             return;
         }
 
+        showRequestedSection(sectionId);
+    }
+
+    private boolean showRequestedSection(int sectionId) {
         int sectionIndex = findSectionIndex(sectionId);
 
         if (sectionIndex == -1) {
@@ -1123,9 +1132,12 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             getSidebarService().enableSection(sectionId, false); // enable temporally (till restart)
         }
 
-        if (sectionIndex != -1) {
-            getView().selectSection(sectionIndex, true);
+        if (sectionIndex == -1) {
+            return false;
         }
+
+        getView().selectSection(sectionIndex, true);
+        return true;
     }
 
     public boolean inForeground() {

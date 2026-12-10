@@ -15,6 +15,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.AmazonBridge
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.AppUpdatePresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.base.BasePresenter;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
+import com.liskovsoft.smartyoutubetv2.common.update.CustomUpdates;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 
 import java.util.ArrayList;
@@ -64,6 +65,13 @@ public class AboutSettingsPresenter extends BasePresenter<Void> {
     }
 
     private void appendAutoUpdateSwitch(AppDialogPresenter settingsPresenter) {
+        if (CustomUpdates.enabled(getContext())) {
+            settingsPresenter.appendSingleSwitch(UiOptionItem.from(
+                    getContext().getString(R.string.check_updates_auto),
+                    option -> mUpdateChecker.setUpdateCheckEnabled(option.isSelected()),
+                    mUpdateChecker.isUpdateCheckEnabled()));
+            return;
+        }
         GeneralData generalData = GeneralData.instance(getContext());
         List<OptionItem> items = new ArrayList<>();
 

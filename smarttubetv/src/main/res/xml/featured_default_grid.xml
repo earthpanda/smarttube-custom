@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<grid title="@string/featured_title">
+    <item id="featured" image="@drawable/featured_art_discover" showCaption="true" title="@string/featured_home" actionId="channel:UCpVm7bg6pXKo1Pr6k5kxG9A" />
+    <item id="live" image="@drawable/featured_art_live" showCaption="true" title="@string/featured_live" actionId="section:live" />
+    <item id="shorts" image="@drawable/featured_art_shorts" showCaption="true" title="@string/featured_shorts" actionId="section:shorts" />
+    <item id="trending-1" image="@drawable/featured_art_trending" showCaption="true" imageAsBackground="true" title="@string/featured_trending_entry" group="@string/featured_trending" actionId="channel:UCX6OQ3DkcsbYNE6H8uQQuVA" />
+    <item id="trending-2" image="@drawable/featured_art_gaming" showCaption="true" imageAsBackground="true" title="@string/featured_gaming" group="@string/featured_trending" actionId="section:gaming" />
+    <item id="trending-3" image="@drawable/featured_art_sports" showCaption="true" imageAsBackground="true" title="@string/featured_sports" group="@string/featured_trending" actionId="section:sports" />
+    <item id="music-1" image="@drawable/featured_art_music" showCaption="true" imageAsBackground="true" title="@string/featured_music_channel" group="@string/featured_music" actionId="channel:UC-9-kyTW8ZkZNDHQJ6FgpwQ" />
+    <item id="music-2" image="@drawable/featured_art_lofi" showCaption="true" imageAsBackground="true" title="@string/featured_lofi" group="@string/featured_music" actionId="channel:UCSJ4gkVC6NrvII8umztf0Ow" />
+    <item id="music-3" image="@drawable/featured_art_concert" showCaption="true" imageAsBackground="true" title="@string/featured_music_live" group="@string/featured_music" actionId="channel:UC4eYXhJI4-7wSWc8UNRwD4A" />
+</grid>

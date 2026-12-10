@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="featured_title">Discover videos</string>
+    <string name="featured_home">Featured videos</string>
+    <string name="featured_trending">Trending videos</string>
+    <string name="featured_live">Live</string>
+    <string name="featured_shorts">Shorts</string>
+    <string name="featured_gaming">Gaming</string>
+    <string name="featured_sports">Sports</string>
+    <string name="featured_music">Music picks</string>
+    <string name="featured_trending_entry">Popular channel</string>
+    <string name="featured_music_channel">Music channel</string>
+    <string name="featured_lofi">Lo-fi music</string>
+    <string name="featured_music_live">Live sessions</string>
+</resources>

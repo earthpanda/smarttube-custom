@@ -24,7 +24,8 @@ buildscript {
 
 apply plugin: 'com.android.application'
 
-def keystorePropertiesFile = rootProject.file("keystore.properties")
+def configuredKeystore = System.getenv("SMARTTUBE_SIGNING_PROPERTIES")
+def keystorePropertiesFile = rootProject.file(configuredKeystore ?: "keystore.properties")
 def keystoreProperties = new Properties()
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
@@ -57,8 +58,8 @@ android {
         applicationId "app.smarttube"
         minSdkVersion project.properties.minSdkVersion
         targetSdkVersion project.properties.targetSdkVersion
-        versionCode 2483
-        versionName "32.93"
+        versionCode 2484
+        versionName "32.93.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField "long", "TIMESTAMP", System.currentTimeMillis() + "L"
 
@@ -91,7 +92,10 @@ android {
     signingConfigs {
         release {
             if (keystorePropertiesFile.exists()) {
-                storeFile = file(keystoreProperties['storeFile'])
+                storeFile = new File(keystorePropertiesFile.parentFile, keystoreProperties['storeFile'])
+                if (new File(keystoreProperties['storeFile']).isAbsolute()) {
+                    storeFile = file(keystoreProperties['storeFile'])
+                }
                 storePassword = keystoreProperties['storePassword']
                 keyAlias = keystoreProperties['keyAlias']
                 keyPassword = keystoreProperties['keyPassword']
@@ -230,6 +234,8 @@ dependencies {
     implementation project(':sharedutils')
     implementation project(':mediaserviceinterfaces')
     implementation project(':youtubeapi')
+    implementation 'com.squareup.retrofit2:retrofit:' + retrofitVersion
+    implementation 'com.squareup.okhttp3:okhttp:' + okhttpVersion
     implementation project(':chatkit')
     implementation project(':doubletapplayerview')
 

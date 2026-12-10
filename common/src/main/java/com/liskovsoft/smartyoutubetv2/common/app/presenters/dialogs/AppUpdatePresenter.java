@@ -13,6 +13,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.BrowsePresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.base.BasePresenter;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
+import com.liskovsoft.smartyoutubetv2.common.update.CustomUpdates;
 import com.liskovsoft.smartyoutubetv2.common.utils.LoadingManager;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 
@@ -49,6 +50,16 @@ public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdate
     }
 
     public void start(boolean forceCheck) {
+        Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        if (CustomUpdates.enabled(context)) {
+            if (forceCheck) {
+                CustomUpdates.checkFromSettings(context);
+            }
+            return;
+        }
         mIsForceCheck = forceCheck;
 
         if (forceCheck) {

@@ -28,6 +28,7 @@ import com.liskovsoft.smartyoutubetv2.common.misc.StreamReminderService;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AccountsData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
 import com.liskovsoft.smartyoutubetv2.common.proxy.ProxyManager;
+import com.liskovsoft.smartyoutubetv2.common.utils.FeaturedActions;
 import com.liskovsoft.smartyoutubetv2.common.utils.IntentExtractor;
 import com.liskovsoft.smartyoutubetv2.common.utils.SimpleEditDialog;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
@@ -193,6 +194,15 @@ public class SplashPresenter extends BasePresenter<SplashView> {
 
     private void initIntentChain() {
         mIntentChain.add(intent -> {
+            int sectionId = FeaturedActions.section(intent);
+            if (sectionId == MediaGroup.TYPE_UNDEFINED) {
+                return false;
+            }
+            BrowsePresenter.instance(getContext()).selectSection(sectionId);
+            return true;
+        });
+
+        mIntentChain.add(intent -> {
             String accountName = IntentExtractor.extractAccountName(intent);
 
             if (accountName != null) {
@@ -323,6 +333,7 @@ public class SplashPresenter extends BasePresenter<SplashView> {
     }
 
     public void applyNewIntent(Intent intent) {
+        intent = FeaturedActions.withFeaturedLink(intent);
         if (intent != null) {
             String oldBridgeName = mBridgePackageName;
             mBridgePackageName = intent.getStringExtra("bridge_package_name");

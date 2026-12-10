@@ -85,6 +85,11 @@
             android:launchMode="singleInstance"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection"
             android:screenOrientation="unspecified">
+            <meta-data android:name="com.gentv.tv.home.PROTOCOL_MAJOR" android:value="1" />
+            <meta-data android:name="com.gentv.tv.home.CONTENT_SERVICE"
+                       android:value="com.liskovsoft.smartyoutubetv2.tv.homecontent.FeaturedContentService" />
+            <meta-data android:name="com.gentv.tv.home.DEFAULT_GRID"
+                       android:resource="@xml/featured_default_grid" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -129,6 +134,23 @@
             </intent-filter>
         </activity>
 
+        <service android:name=".homecontent.FeaturedContentService" android:exported="true">
+            <intent-filter>
+                <action android:name="com.gentv.tv.home.BIND_CONTENT" />
+            </intent-filter>
+        </service>
+
+        <provider android:name=".homecontent.FeaturedCoverProvider"
+                  android:authorities="${applicationId}.featured-covers"
+                  android:exported="true" />
+
+        <provider android:name="com.liskovsoft.smartyoutubetv2.common.update.UpdateFileProvider"
+                  android:authorities="${applicationId}.appupdates"
+                  android:exported="false"
+                  android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/app_update_paths" />
+        </provider>
+
         <!-- Alt app launcher icon -->
         <activity-alias android:label="@string/app_name"
                         android:icon="@mipmap/app_icon_alt"
@@ -136,6 +158,11 @@
                         android:exported="true"
                         android:enabled="false"
                         android:targetActivity="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity">
+            <meta-data android:name="com.gentv.tv.home.PROTOCOL_MAJOR" android:value="1" />
+            <meta-data android:name="com.gentv.tv.home.CONTENT_SERVICE"
+                       android:value="com.liskovsoft.smartyoutubetv2.tv.homecontent.FeaturedContentService" />
+            <meta-data android:name="com.gentv.tv.home.DEFAULT_GRID"
+                       android:resource="@xml/featured_default_grid" />
             <intent-filter>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <action android:name="android.intent.action.MAIN" />
